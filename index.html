@@ -127,6 +127,7 @@
 
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx4y9pYVaKgL6lgnNd9zQoFA3ljXqoPmo9x_8rNqh6I4JPgR1hhJ8DFGH_3dN891f-LFQ/exec';
+window.onerror = (msg, line) => { document.getElementById('status').textContent = 'JS Error: ' + msg + ' (Line ' + line + ')'; };
 
     const DAIRY_LIST = [
       'Khindasar A',
