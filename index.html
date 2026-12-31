@@ -145,13 +145,18 @@
     async function loadSummary() {
       const d = dateInput.value;
       if (!d) return;
+      statusEl.textContent = 'सारांश लोड हो रहा है...';
       try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?date=${encodeURIComponent(d)}&_t=${Date.now()}`, { cache: 'no-store' });
-        const data = await res.json();
+        const url = `${APPS_SCRIPT_URL}?date=${encodeURIComponent(d)}&_t=${Date.now()}`;
+        const res = await fetch(url, { cache: 'no-store', redirect: 'follow' });
+        const text = await res.text();
+        const data = JSON.parse(text);
+
         if (data.status === 'error') {
           statusEl.textContent = 'Summary error: ' + (data.message || '');
           return;
         }
+
         latestSummary = data;
         document.getElementById('mCount').textContent = data.morning.count;
         document.getElementById('mLitre').textContent = data.morning.litre;
@@ -167,6 +172,7 @@
         document.getElementById('tLitre').textContent = data.total.litre;
         document.getElementById('tFat').textContent = data.total.avgFat;
         document.getElementById('tSnf').textContent = data.total.avgSnf;
+        statusEl.textContent = 'सारांश अपडेट हो गया।';
       } catch (err) {
         statusEl.textContent = 'Load failed: ' + (err && err.message ? err.message : '');
       }
