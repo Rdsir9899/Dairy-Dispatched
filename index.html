@@ -146,7 +146,7 @@
       const d = dateInput.value;
       if (!d) return;
       try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?date=${encodeURIComponent(d)}`);
+        const res = await fetch(`${APPS_SCRIPT_URL}?date=${encodeURIComponent(d)}&_t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         if (data.status === 'error') {
           statusEl.textContent = 'Summary error: ' + (data.message || '');
