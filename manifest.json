@@ -1,0 +1,8 @@
+{
+  "name": "Dairy Dispatched",
+  "short_name": "Dairy",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f2f5f4",
+  "theme_color": "#0f766e"
+}
