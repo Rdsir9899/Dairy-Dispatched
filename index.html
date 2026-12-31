@@ -140,6 +140,7 @@
     dateInput.value = new Date().toISOString().slice(0, 10);
     const statusEl = document.getElementById('status');
     let latestSummary = null;
+    let isSubmitting = false;
 
     async function loadSummary() {
       const d = dateInput.value;
@@ -173,9 +174,14 @@
 
     document.getElementById('dispatchForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
+
+      isSubmitting = true;
       const btn = document.getElementById('submitBtn');
+      const originalText = btn.textContent;
       btn.disabled = true;
-      statusEl.textContent = 'सेव हो रहा है...';
+      btn.textContent = 'सेव हो रहा है...';
+      statusEl.textContent = 'डेटा भेजा जा रहा है, कृपया प्रतीक्षा करें...';
 
       const params = new URLSearchParams({
         date: dateInput.value,
@@ -192,12 +198,21 @@
           mode: 'no-cors',
           body: params
         });
-        statusEl.textContent = 'रिक्वेस्ट भेजी गई। सारांश अपडेट हो रहा है...';
+
+        statusEl.textContent = 'सेव रिक्वेस्ट भेजी गई। सारांश अपडेट हो रहा है...';
+        document.getElementById('litre').value = '';
+        document.getElementById('fat').value = '';
+        document.getElementById('snf').value = '';
+
         setTimeout(loadSummary, 2000);
       } catch (err) {
         statusEl.textContent = 'एरर: ' + (err && err.message ? err.message : 'POST failed');
       } finally {
-        btn.disabled = false;
+        setTimeout(() => {
+          isSubmitting = false;
+          btn.disabled = false;
+          btn.textContent = originalText;
+        }, 3000);
       }
     });
 
