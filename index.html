@@ -3,93 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dairy Dispatch Entry</title>
+  <title>Dairy Dispatched</title>
   <style>
-    :root {
-      --bg: #f4f6f8;
-      --card: #ffffff;
-      --primary: #0f766e;
-      --secondary: #334155;
-      --wa: #16a34a;
-      --border: #cbd5e1;
-      --text: #0f172a;
-    }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .wrap { max-width: 560px; margin: 0 auto; background: var(--card); border-radius: 14px; padding: 20px; box-shadow: 0 8px 24px rgba(15,23,42,0.08); }
-    h1 { margin: 0 0 6px; font-size: 20px; }
-    h2 { margin: 22px 0 10px; font-size: 16px; }
-    p.sub { margin: 0 0 18px; font-size: 13px; color: #475569; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-    select, input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; background: #fff; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .field { margin-bottom: 14px; }
-    table.grid { width: 100%; border-collapse: collapse; margin: 10px 0 16px; }
-    table.grid th, table.grid td { border: 1px solid var(--border); padding: 8px; text-align: center; font-size: 13px; }
-    table.grid th { background: #f1f5f9; }
-    table.grid input { padding: 9px; text-align: center; border-radius: 8px; }
-    table.grid tr.total-row td { font-weight: 700; background: #f8fafc; }
-    .btns { display: grid; gap: 10px; }
-    button { border: 0; border-radius: 10px; padding: 12px; font-size: 15px; font-weight: 600; cursor: pointer; color: #fff; }
-    .btn-save { background: var(--primary); }
-    .btn-wa { background: var(--wa); }
-    .btn-refresh { background: var(--secondary); margin-bottom: 10px; width: 100%; font-size: 14px; padding: 10px; }
-    .status { margin-top: 12px; font-size: 13px; min-height: 20px; }
+    body { margin: 0; background: #f2f5f4; color: #1a2521; padding: 14px; }
+    .card {
+      max-width: 520px; margin: 0 auto 14px; background: #fff;
+      border-radius: 14px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    h1 { font-size: 20px; margin: 0 0 12px; text-align: center; }
+    h2 { font-size: 16px; margin: 0 0 10px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border: 1px solid #cbd5d1;
+      border-radius: 10px; font-size: 15px; background: #fff;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-3 label { text-align: center; font-size: 12px; }
+    .grid-3 input { text-align: center; }
+    button {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 10px;
+    }
+    .btn-save { background: #0f766e; color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-refresh { background: #334155; color: #fff; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    #status { margin-top: 10px; font-size: 13px; min-height: 20px; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    th, td { border: 1px solid #dce4e1; padding: 8px 6px; text-align: center; }
+    th { background: #eef4f2; }
+    .total-row td { font-weight: 700; background: #f8fafc; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>डेयरी डिस्पैच एंट्री</h1>
-    <p class="sub">तय कॉलम में मान भरें — Sheet में सेव होगा, सारांश अपडेट होगा और WhatsApp नोट तैयार होगा।</p>
-
+  <div class="card">
+    <h1>Dairy Dispatched</h1>
     <form id="dispatchForm">
-      <div class="row">
+      <label for="date">तारीख (Date)</label>
+      <input type="date" id="date" required />
+
+      <label for="shift">शिफ्ट (Shift)</label>
+      <select id="shift" required>
+        <option value="Morning">सुबह (Morning)</option>
+        <option value="Evening">शाम (Evening)</option>
+      </select>
+
+      <label for="dairy">डेयरी / केंद्र</label>
+      <select id="dairy" required></select>
+
+      <div class="grid-3">
         <div>
-          <label for="date">दिनांक</label>
-          <input type="date" id="date" required />
+          <label for="litre">दूध (लीटर)</label>
+          <input type="number" step="0.01" id="litre" required />
         </div>
         <div>
-          <label for="shift">शिफ्ट</label>
-          <select id="shift" required>
-            <option value="सुबह">सुबह</option>
-            <option value="शाम">शाम</option>
-          </select>
+          <label for="fat">फैट (Fat %)</label>
+          <input type="number" step="0.01" id="fat" required />
+        </div>
+        <div>
+          <label for="snf">SNF (%)</label>
+          <input type="number" step="0.01" id="snf" required />
         </div>
       </div>
 
-      <div class="field">
-        <label for="dairy">डेयरी / केंद्र (फिक्स लिस्ट)</label>
-        <select id="dairy" required></select>
-      </div>
-
-      <table class="grid" aria-label="Dispatch Input Table">
-        <thead>
-          <tr>
-            <th>दूध (लीटर)</th>
-            <th>फैट (Fat %)</th>
-            <th>SNF (%)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><input type="number" id="litre" step="0.01" min="0" placeholder="0.00" required /></td>
-            <td><input type="number" id="fat" step="0.1" min="0" max="15" placeholder="0.0" required /></td>
-            <td><input type="number" id="snf" step="0.1" min="0" max="15" placeholder="0.0" required /></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="btns">
-        <button type="submit" class="btn-save" id="submitBtn">Sheet में सेव करें</button>
-        <button type="button" class="btn-wa" id="waBtn">WhatsApp में भेजें (Entry + Summary)</button>
-      </div>
-
-      <div class="status" id="status"></div>
+      <button type="submit" id="submitBtn" class="btn-save">Sheet में सेव करें</button>
+      <button type="button" id="waBtn" class="btn-wa">WhatsApp में भेजें (Entry + Summary)</button>
+      <div id="status"></div>
     </form>
+  </div>
 
+  <div class="card">
     <h2>शिफ्ट सारांश (Weighted Avg)</h2>
-    <button type="button" class="btn-refresh" id="refreshBtn">सारांश रीफ़्रेश करें</button>
-    <table class="grid" id="summaryTable">
+    <button type="button" id="refreshBtn" class="btn-refresh">सारांश रीफ़्रेश करें</button>
+    <table>
       <thead>
         <tr>
           <th>शिफ्ट</th>
@@ -126,8 +113,12 @@
   </div>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx4y9pYVaKgL6lgnNd9zQoFA3ljXqoPmo9x_8rNqh6I4JPgR1hhJ8DFGH_3dN891f-LFQ/exec';
-window.onerror = (msg, line) => { document.getElementById('status').textContent = 'JS Error: ' + msg + ' (Line ' + line + ')'; };
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwPFjRBodsh6LHXuSL5_5Fw2FoNNkKalgrnYAVn8l54Jtfj0ViMyZxH1scAljBdfoWibQ/exec';
+
+    window.onerror = (msg, line) => {
+      const el = document.getElementById('status');
+      if (el) el.textContent = 'JS Error: ' + msg + ' (Line ' + line + ')';
+    };
 
     const DAIRY_LIST = [
       'Khindasar A',
@@ -148,7 +139,6 @@ window.onerror = (msg, line) => { document.getElementById('status').textContent 
     const dateInput = document.getElementById('date');
     dateInput.value = new Date().toISOString().slice(0, 10);
     const statusEl = document.getElementById('status');
-
     let latestSummary = null;
 
     async function loadSummary() {
@@ -157,8 +147,10 @@ window.onerror = (msg, line) => { document.getElementById('status').textContent 
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?date=${encodeURIComponent(d)}`);
         const data = await res.json();
-        if (data.status === 'error') return;
-
+        if (data.status === 'error') {
+          statusEl.textContent = 'Summary error: ' + (data.message || '');
+          return;
+        }
         latestSummary = data;
         document.getElementById('mCount').textContent = data.morning.count;
         document.getElementById('mLitre').textContent = data.morning.litre;
@@ -174,33 +166,9 @@ window.onerror = (msg, line) => { document.getElementById('status').textContent 
         document.getElementById('tLitre').textContent = data.total.litre;
         document.getElementById('tFat').textContent = data.total.avgFat;
         document.getElementById('tSnf').textContent = data.total.avgSnf;
-      } catch (_) {}
-    }
-
-    function buildSummaryMessage() {
-      const d = dateInput.value;
-      const s = document.getElementById('shift').value;
-      const dairy = dairySelect.value;
-      const litre = document.getElementById('litre').value;
-      const fat = document.getElementById('fat').value;
-      const snf = document.getElementById('snf').value;
-
-      const lines = [
-        `*डिस्पैच नोट (${d} | ${s})*`,
-        `केंद्र: ${dairy}`,
-        `दूध: ${litre || 0} L | Fat: ${fat || 0}% | SNF: ${snf || 0}%`
-      ];
-
-      if (latestSummary && latestSummary.total) {
-        lines.push(
-          ``,
-          `*दिन का सारांश (${d}):*`,
-          `सुबह: ${latestSummary.morning.litre} L (Fat ${latestSummary.morning.avgFat}%, SNF ${latestSummary.morning.avgSnf}%)`,
-          `शाम: ${latestSummary.evening.litre} L (Fat ${latestSummary.evening.avgFat}%, SNF ${latestSummary.evening.avgSnf}%)`,
-          `कुल: ${latestSummary.total.litre} L (Avg Fat ${latestSummary.total.avgFat}%, Avg SNF ${latestSummary.total.avgSnf}%)`
-        );
+      } catch (err) {
+        statusEl.textContent = 'Load failed: ' + (err && err.message ? err.message : '');
       }
-      return lines.join('\n');
     }
 
     document.getElementById('dispatchForm').addEventListener('submit', async (e) => {
@@ -209,26 +177,25 @@ window.onerror = (msg, line) => { document.getElementById('status').textContent 
       btn.disabled = true;
       statusEl.textContent = 'सेव हो रहा है...';
 
-      const payload = {
+      const params = new URLSearchParams({
         date: dateInput.value,
         shift: document.getElementById('shift').value,
         dairy: dairySelect.value,
         litre: document.getElementById('litre').value,
         fat: document.getElementById('fat').value,
         snf: document.getElementById('snf').value
-      };
+      });
 
       try {
         await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: params
         });
-        statusEl.textContent = 'एंट्री सेव हो गई। सारांश अपडेट हो रहा है...';
-        setTimeout(loadSummary, 1200);
+        statusEl.textContent = 'रिक्वेस्ट भेजी गई। सारांश अपडेट हो रहा है...';
+        setTimeout(loadSummary, 2000);
       } catch (err) {
-        statusEl.textContent = 'सेव करने में समस्या आई, URL या इंटरनेट जांचें।';
+        statusEl.textContent = 'एरर: ' + (err && err.message ? err.message : 'POST failed');
       } finally {
         btn.disabled = false;
       }
@@ -237,11 +204,20 @@ window.onerror = (msg, line) => { document.getElementById('status').textContent 
     document.getElementById('refreshBtn').addEventListener('click', loadSummary);
     dateInput.addEventListener('change', loadSummary);
 
-    document.getElementById('waBtn').addEventListener('click', async () => {
-      const text = buildSummaryMessage();
-      try { await navigator.clipboard.writeText(text); } catch (_) {}
-      const url = 'https://wa.me/?text=' + encodeURIComponent(text);
-      window.open(url, '_blank', 'noopener,noreferrer');
+    document.getElementById('waBtn').addEventListener('click', () => {
+      const d = dateInput.value;
+      const shift = document.getElementById('shift').value;
+      const dairy = dairySelect.value;
+      const litre = document.getElementById('litre').value || 0;
+      const fat = document.getElementById('fat').value || 0;
+      const snf = document.getElementById('snf').value || 0;
+
+      let msg = `*Dairy Dispatch (${d})*\nCenter: ${dairy}\nShift: ${shift}\nLitre: ${litre} L | Fat: ${fat}% | SNF: ${snf}%`;
+      if (latestSummary && latestSummary.total) {
+        msg += `\n\n*Day Total:* ${latestSummary.total.litre} L (Fat ${latestSummary.total.avgFat}%, SNF ${latestSummary.total.avgSnf}%)`;
+      }
+      const url = 'https://wa.me/?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank');
     });
 
     loadSummary();
